@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Motor Predictive Maintenance Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- ========================= -->
+<!-- Animated Header -->
+<!-- ========================= -->
+<div class="hero">
+    <div class="gear">⚙️</div>
+    <h1 class="title">
+        Motor <span>Monitron</span>
+    </h1>
+    <p class="subtitle">
+        Intelligent Predictive Maintenance System
+    </p>
+</div>
+
+
+<h1>⚙️ Motor Predictive Maintenance Dashboard</h1>
+
+<!-- ========================= -->
+<!-- Input Form -->
+<!-- ========================= -->
+<form method="POST">
+    <div class="grid">
+        <input type="number" step="any" name="current" placeholder="Current (A)" value="{{ form_data.current }}" required>
+        <input type="number" step="any" name="voltage" placeholder="Voltage (V)" value="{{ form_data.voltage }}" required>
+        <input type="number" step="any" name="power" placeholder="Power (kW)" value="{{ form_data.power }}" required>
+
+        <input type="number" step="any" name="stator" placeholder="Stator Temp (°C)" value="{{ form_data.stator }}" required>
+        <input type="number" step="any" name="rotor" placeholder="Rotor Temp (°C)" value="{{ form_data.rotor }}" required>
+        <input type="number" step="any" name="bearing" placeholder="Bearing Temp (°C)" value="{{ form_data.bearing }}" required>
+
+        <input type="number" step="any" name="winding" placeholder="Winding Temp (°C)" value="{{ form_data.winding }}" required>
+        <input type="number" step="any" name="vibration" placeholder="Vibration RMS" value="{{ form_data.vibration }}" required>
+        <input type="number" step="any" name="noise" placeholder="Noise (dB)" value="{{ form_data.noise }}" required>
+
+        <input type="number" step="any" name="load" placeholder="Load (%)" value="{{ form_data.load }}" required>
+        <input type="number" step="any" name="motor_type" placeholder="Motor Type (0 / 1)" value="{{ form_data.motor_type }}" required>
+    </div>
+
+    <div class="btn-group">
+        <button type="submit">🔍 Predict</button>
+        <a href="/" class="clear-btn">♻ Clear</a>
+    </div>
+</form>
+
+<!-- ========================= -->
+<!-- Prediction Result -->
+<!-- ========================= -->
+{% if result %}
+<div class="result {{ result.priority|lower }}">
+    <h2>📊 Prediction Results</h2>
+
+    <h3>🧠 Explainable AI Insight</h3>
+    <p class="explain">{{ result.explanation }}</p>
+
+    <p><b>Motor Health:</b> {{ result.health }}</p>
+
+    <p><b>Prediction Confidence:</b> {{ result.confidence }}%</p>
+    <div class="confidence-bar" data-confidence="{{ result.confidence }}">
+        <div class="confidence-fill"></div>
+    </div>
+
+    <p><b>Fault Type:</b> {{ result.fault }}</p>
+    <p><b>Failure Risk:</b> {{ result.risk }}%</p>
+    <p><b>Maintenance Action:</b> {{ result.maintenance }}</p>
+
+    <hr>
+
+    <h3>🛠 Maintenance Schedule</h3>
+    <p><b>Priority:</b> {{ result.priority }}</p>
+    <p><b>Scheduled Date:</b> {{ result.date }}</p>
+    <p><b>Instruction:</b> {{ result.note }}</p>
+
+    <hr>
+
+    <h3>📄 Post-Prediction Actions</h3>
+    <div class="btn-group">
+        <a href="/download_report" class="action-btn download">⬇ Download Excel</a>
+        <a href="/email_report" class="action-btn email">✉ Email Report</a>
+    </div>
+</div>
+{% endif %}
+
+<!-- ========================= -->
+<!-- Prediction History -->
+<!-- ========================= -->
+{% if history %}
+<h2 class="history-title">📜 Prediction History</h2>
+
+<table class="history-table">
+    <tr>
+        <th>Current</th>
+        <th>Voltage</th>
+        <th>Power</th>
+        <th>Load</th>
+        <th>Health</th>
+        <th>Fault</th>
+        <th>Risk (%)</th>
+        <th>Maintenance</th>
+        <th>Priority</th>
+        <th>Schedule Date</th>
+    </tr>
+
+    {% for row in history %}
+    <tr>
+        <td>{{ row.current }}</td>
+        <td>{{ row.voltage }}</td>
+        <td>{{ row.power }}</td>
+        <td>{{ row.load }}</td>
+        <td>{{ row.health }}</td>
+        <td>{{ row.fault }}</td>
+        <td>{{ row.risk }}</td>
+        <td>{{ row.maintenance }}</td>
+        <td>{{ row.priority }}</td>
+        <td>{{ row.date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+<script>
+    const bar = document.querySelector(".confidence-bar");
+    if (bar) {
+        const value = bar.dataset.confidence;
+        bar.querySelector(".confidence-fill").style.width = value + "%";
+    }
+</script>
+
+</body>
+</html>

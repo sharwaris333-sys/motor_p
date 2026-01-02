@@ -1,0 +1,299 @@
+/* ========================= */
+/* HERO ANIMATION */
+/* ========================= */
+.hero {
+    margin-top: 40px;
+    text-align: center;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.title {
+    font-size: 48px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    animation: slideDown 1.2s ease;
+}
+
+.title span {
+    color: #22c55e;
+    text-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: #9ca3af;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* Rotating gear */
+.gear {
+    font-size: 48px;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: rotateGear 4s linear infinite;
+}
+
+/* Animations */
+@keyframes rotateGear {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: #e5e7eb;
+    text-align: center;
+    margin: 0;
+}
+
+
+
+h1 {
+    margin-top: 30px;
+    letter-spacing: 1px;
+}
+
+/* ========================= */
+/* Input Grid */
+/* ========================= */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    width: 70%;
+    margin: 30px auto;
+}
+
+input {
+    padding: 12px;
+    background: #020617;
+    border: 1px solid #374151;
+    color: #e5e7eb;
+    border-radius: 6px;
+}
+
+input::placeholder {
+    color: #9ca3af;
+}
+
+/* ========================= */
+/* Buttons */
+/* ========================= */
+.btn-group {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 32px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.clear-btn {
+    margin-left: 10px;
+    padding: 12px 32px;
+    background: #374151;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.clear-btn:hover {
+    background: #4b5563;
+}
+
+/* Action Buttons */
+.action-btn {
+    padding: 12px 24px;
+    margin: 10px;
+    text-decoration: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.download { background: #16a34a; }
+.download:hover { background: #15803d; }
+
+.email { background: #7c3aed; }
+.email:hover { background: #6d28d9; }
+
+/* ========================= */
+/* Result Card */
+/* ========================= */
+.result {
+    background: #020617;
+    margin: 40px auto;
+    padding: 25px;
+    width: 55%;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    text-align: left;
+    border-left: 6px solid #22c55e;
+}
+
+.result.high { border-left-color: #ef4444; }
+.result.medium { border-left-color: #facc15; }
+.result.low { border-left-color: #22c55e; }
+
+.explain {
+    background: #020617;
+    padding: 12px;
+    border-left: 4px solid #38bdf8;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* ========================= */
+/* Confidence Bar */
+/* ========================= */
+.confidence-bar {
+    width: 100%;
+    height: 10px;
+    background: #1f2937;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 10px 0 20px;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    width: 0;
+    transition: width 1s ease-in-out;
+}
+
+/* ========================= */
+/* History Table */
+/* ========================= */
+.history-title {
+    margin-top: 50px;
+}
+
+.history-table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: #020617;
+}
+
+.history-table th,
+.history-table td {
+    border: 1px solid #374151;
+    padding: 10px;
+}
+
+.history-table th {
+    color: #22c55e;
+}
+
+.history-table tr:hover {
+    background: #111827;
+}
+/* ========================= */
+/* Mobile Responsive Design */
+/* ========================= */
+
+@media (max-width: 1024px) {
+    .grid {
+        width: 85%;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .result {
+        width: 75%;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 22px;
+    }
+
+    .grid {
+        width: 90%;
+        grid-template-columns: 1fr;
+    }
+
+    input {
+        font-size: 15px;
+    }
+
+    button,
+    .clear-btn,
+    .action-btn {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .btn-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .result {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .history-table {
+        font-size: 13px;
+        overflow-x: auto;
+        display: block;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 20px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .result h2 {
+        font-size: 18px;
+    }
+
+    .result h3 {
+        font-size: 15px;
+    }
+}
